@@ -1,0 +1,12 @@
+# Routes
+# This file defines all application routes
+
+# Public endpoints (excluded from auth filter)
+GET     /                           controllers.HomeController.index(request: Request)
+GET     /health                     controllers.HomeController.health()
+GET     /public                     controllers.HomeController.publicEndpoint()
+
+# Protected endpoints (require valid access token)
+GET     /api/messages               controllers.ApiController.getMessages(request: Request)
+GET     /api/messages/admin         controllers.ApiController.getAdminMessages(request: Request)
+GET     /api/profile                controllers.ApiController.getProfile(request: Request)
